@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="SlideForge Studio — Professional PPT, 3D Assignments, Pitch Decks & more. Based in Jalandhar, India. WhatsApp +91 98772 47265"/>
+<meta name="keywords" content="presentation design, PPT maker, 3D assignment, pitch deck, SlideForge, Manmeet Singh, Jalandhar"/>
+<meta property="og:title" content="SlideForge Studio — Premium Presentation Design"/>
+<meta property="og:description" content="Professional PPTs, 3D assignments, pitch decks delivered in 24 hours. Starting ₹299."/>
+<meta property="og:type" content="website"/>
+<title>SlideForge Studio — Premium Presentation Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0A0F;--ink2:#3A3A4A;--ink3:#888;
+  --white:#fff;--bg:#F7F6F2;
+  --accent:#5C3BFF;--accent2:#FF5C3B;--accent3:#3BFFC8;
+  --wa:#25D366;--wa2:#128C7E;
+  --card:#fff;--border:rgba(0,0,0,0.08);
+  --radius:16px;--radius-sm:10px;
+  --font:'Inter',sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden}
+.page{display:none}.page.active{display:block}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,246,242,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px}
+.logo-nav{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);position:relative;overflow:hidden;flex-shrink:0}
+.logo-mark::before{content:'';position:absolute;top:4px;left:4px;right:4px;bottom:12px;background:#fff;border-radius:4px;opacity:.95}
+.logo-mark::after{content:'';position:absolute;bottom:6px;left:6px;right:6px;height:4px;background:var(--accent3);border-radius:2px}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px}
+.logo-text span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav ul a{text-decoration:none;color:var(--ink2);font-size:13px;font-weight:500;cursor:pointer;transition:color .2s}
+nav ul a:hover{color:var(--accent)}
+.nav-wa{background:var(--wa);color:#fff;border:none;padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
+.nav-wa:hover{background:var(--wa2);transform:translateY(-1px)}
+.nav-menu-btn{display:none;background:none;border:none;cursor:pointer;font-size:22px;color:var(--ink)}
+
+.hero{min-height:100vh;padding:120px 40px 80px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.hc{position:absolute;border-radius:50%;opacity:.1;pointer-events:none}
+.hc1{width:600px;height:600px;background:var(--accent);top:-200px;right:-150px}
+.hc2{width:400px;height:400px;background:var(--accent2);bottom:-100px;left:-100px}
+.hc3{width:300px;height:300px;background:var(--accent3);top:40%;left:60%}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(92,59,255,.1);color:var(--accent);border:1px solid rgba(92,59,255,.25);border-radius:50px;padding:6px 16px;font-size:13px;font-weight:600;margin-bottom:28px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent3);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(38px,7vw,84px);line-height:1.05;letter-spacing:-3px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--ink2);margin:24px 0 40px;max-width:520px;line-height:1.65}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:15px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 8px 28px rgba(92,59,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(92,59,255,.45)}
+.btn-wa{background:var(--wa);color:#fff;border:none;padding:15px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 8px 28px rgba(37,211,102,.3);display:inline-flex;align-items:center;gap:8px}
+.btn-wa:hover{background:var(--wa2);transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--border);padding:15px 32px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:52px;margin-top:68px;flex-wrap:wrap;justify-content:center}
+.hero-stat strong{display:block;font-family:'Syne',sans-serif;font-size:32px;font-weight:800}
+.hero-stat span{font-size:12px;color:var(--ink3);font-weight:500}
+
+.section{padding:88px 40px;max-width:1200px;margin:0 auto}
+.stag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:14px}
+.ssub{font-size:16px;color:var(--ink2);max-width:500px;line-height:1.7;margin-bottom:48px}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px 26px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.sc:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.09)}
+.sc:hover::before{transform:scaleX(1)}
+.si{width:46px;height:46px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sc h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:7px}
+.sc p{font-size:13px;color:var(--ink2);line-height:1.65;margin-bottom:14px}
+.stag2{display:inline-block;background:rgba(92,59,255,.08);color:var(--accent);padding:3px 11px;border-radius:50px;font-size:11px;font-weight:700}
+
+.wa-section{background:var(--ink);padding:96px 40px;position:relative;overflow:hidden}
+.wa-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(37,211,102,.15) 0%,transparent 55%),radial-gradient(ellipse at 80% 50%,rgba(92,59,255,.2) 0%,transparent 55%)}
+.wa-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.wa-phone{width:270px;background:#111;border-radius:30px;overflow:hidden;box-shadow:0 36px 72px rgba(0,0,0,.5);border:5px solid #1a1a1a;margin:0 auto}
+.wa-phone-top{background:#1a1a1a;padding:10px 18px;display:flex;align-items:center;gap:9px}
+.wa-av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;font-size:14px}
+.wa-phone-info strong{display:block;font-size:12px;color:#fff;font-weight:600}
+.wa-phone-info span{font-size:10px;color:var(--wa)}
+.wa-body{background:#0B1A15;padding:14px;min-height:360px;display:flex;flex-direction:column;gap:9px}
+.wm{max-width:82%;padding:8px 12px;border-radius:11px;font-size:11px;line-height:1.55;animation:fdin .4s ease}
+@keyframes fdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wm.in{background:#202C33;color:#E9EDEF;align-self:flex-start;border-bottom-left-radius:3px}
+.wm.out{background:#005C4B;color:#E9EDEF;align-self:flex-end;border-bottom-right-radius:3px}
+.wm .t{font-size:9px;opacity:.5;text-align:right;margin-top:2px}
+.wa-ibar{background:#1a1a1a;padding:9px 13px;display:flex;align-items:center;gap:8px}
+.wa-ifake{flex:1;background:#2a2a2a;border-radius:18px;padding:7px 12px;font-size:10px;color:#555}
+.wa-feat{display:flex;gap:13px;align-items:flex-start;margin-bottom:20px;padding:18px;background:rgba(255,255,255,.05);border-radius:13px;border:1px solid rgba(255,255,255,.07);transition:all .2s}
+.wa-feat:hover{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.2)}
+.wa-fi{width:38px;height:38px;border-radius:10px;background:rgba(37,211,102,.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.wa-feat h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.wa-feat p{font-size:12px;color:rgba(255,255,255,.5);line-height:1.5}
+.kw-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.kw{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);color:var(--wa);padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.cform{background:#fff;border:1px solid var(--border);border-radius:22px;padding:36px}
+.cform h3{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;margin-bottom:24px;letter-spacing:-.5px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-family:var(--font);outline:none;transition:border-color .2s;background:#fff;color:var(--ink)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:90px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sbtn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px;box-shadow:0 5px 20px rgba(92,59,255,.28)}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(92,59,255,.38)}
+.cinfo h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+.cinfo p{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:28px}
+.ccard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;align-items:center;gap:14px;margin-bottom:12px;transition:all .2s;cursor:pointer;text-decoration:none}
+.ccard:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.cc-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ccard strong{display:block;font-size:13px;font-weight:700;margin-bottom:1px;color:var(--ink)}
+.ccard span{font-size:12px;color:var(--ink3)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.pcard{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:34px 26px;position:relative;transition:all .25s}
+.pcard.feat{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.04)}
+.pcard.feat .psub,.pcard.feat .pper,.pcard.feat li{color:rgba(255,255,255,.75)}
+.pbadge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent2);color:#fff;padding:4px 14px;border-radius:50px;font-size:11px;font-weight:700;white-space:nowrap}
+.pname{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:4px}
+.psub{font-size:12px;color:var(--ink3);margin-bottom:22px}
+.pnum{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;line-height:1;letter-spacing:-2px}
+.pper{font-size:12px;color:var(--ink3);margin-bottom:24px}
+.plist{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.plist li{font-size:13px;display:flex;align-items:center;gap:8px}
+.plist li::before{content:'✓';font-weight:700;font-size:10px;width:17px;height:17px;background:rgba(59,255,200,.15);color:var(--accent3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pcard.feat .plist li::before{background:rgba(255,255,255,.2);color:#fff}
+.pbtn{width:100%;padding:12px;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.pbtn-d{background:var(--ink);color:#fff}.pbtn-d:hover{background:var(--accent)}
+.pbtn-w{background:#fff;color:var(--accent)}.pbtn-w:hover{background:var(--accent3);color:var(--ink)}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tcard{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all .25s;background:#fff}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:var(--accent)}
+.tprev{height:130px;display:flex;align-items:center;justify-content:center}
+.tinfo{padding:13px 15px}
+.tinfo h4{font-weight:700;font-size:13px;margin-bottom:2px}
+.tinfo span{font-size:11px;color:var(--ink3)}
+.tpr{float:right;font-weight:700;color:var(--accent);font-size:12px}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.ppc{border-radius:17px;overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,.1);transition:transform .25s;cursor:pointer}
+.ppc:hover{transform:translateY(-5px)}
+.ppsl{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.pplb{padding:13px 17px;background:#fff}
+.pplb h4{font-weight:700;font-size:13px;margin-bottom:2px}
+.pplb p{font-size:11px;color:var(--ink3)}
+
+.tstgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tstc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.tstc .stars{color:#FFB800;font-size:13px;margin-bottom:11px}
+.tstc p{font-size:13px;line-height:1.7;color:var(--ink2);margin-bottom:16px}
+.auth{display:flex;align-items:center;gap:9px}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff}
+.auth strong{font-size:13px;display:block}
+.auth span{font-size:11px;color:var(--ink3)}
+
+.proc{display:flex;position:relative}
+.proc::before{content:'';position:absolute;top:30px;left:30px;right:30px;height:1px;background:linear-gradient(to right,var(--accent),var(--accent2))}
+.prstep{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px;position:relative}
+.prnum{width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--accent);margin-bottom:16px;position:relative;z-index:1}
+.prstep h4{font-weight:700;font-size:13px;margin-bottom:5px}
+.prstep p{font-size:12px;color:var(--ink3);line-height:1.6}
+
+.cta-banner{margin:0 40px 72px;border-radius:26px;padding:72px 52px;background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(92,59,255,.4) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(255,92,59,.3) 0%,transparent 60%)}
+.cta-banner h2{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,46px);font-weight:800;margin-bottom:12px;position:relative;letter-spacing:-1px}
+.cta-banner p{font-size:15px;opacity:.65;max-width:420px;margin:0 auto 32px;position:relative;line-height:1.7}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+.bot-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden;margin-bottom:14px}
+.bot-head{padding:16px 20px;background:rgba(37,211,102,.06);border-bottom:1px solid rgba(37,211,102,.12);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bot-kw{background:rgba(37,211,102,.15);color:#0A6A3A;padding:3px 11px;border-radius:50px;font-size:11px;font-weight:700}
+.bot-body{padding:16px 20px}
+.bot-msg{background:#E9EDEF;border-radius:10px;border-bottom-left-radius:2px;padding:11px 14px;font-size:12px;line-height:1.65;color:#111;max-width:85%;white-space:pre-wrap}
+.bot-msg::before{content:'SlideForge Bot';font-size:10px;font-weight:700;color:var(--wa2);display:block;margin-bottom:4px}
+.copy-btn{background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;margin-top:10px;transition:all .2s}
+.copy-btn:hover{background:var(--wa)}
+.copy-btn.wa{background:var(--wa)}.copy-btn.wa:hover{background:var(--wa2)}
+.copy-btn.dk{background:var(--ink)}.copy-btn.dk:hover{background:var(--accent)}
+
+.tab-bar{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.tbtn{padding:9px 20px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--ink2)}
+.tbtn.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+footer{background:var(--ink);color:#fff;padding:52px 40px 34px}
+.fgrid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;max-width:1200px;margin:0 auto 44px}
+.fbrand p{font-size:12px;opacity:.4;line-height:1.7;margin-top:12px;max-width:230px}
+.fcol h5{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.4;margin-bottom:13px}
+.fcol a{display:block;font-size:13px;opacity:.7;text-decoration:none;color:#fff;margin-bottom:8px;cursor:pointer;transition:opacity .2s}
+.fcol a:hover{opacity:1}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;text-align:center;font-size:11px;opacity:.35;max-width:1200px;margin:0 auto}
+
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:9999;background:var(--wa);color:#fff;border:none;width:56px;height:56px;border-radius:50%;font-size:24px;cursor:pointer;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.wa-float:hover{transform:scale(1.1);background:var(--wa2)}
+
+.toast{position:fixed;top:76px;right:26px;z-index:99999;background:var(--ink);color:#fff;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);transform:translateX(120%);transition:transform .35s cubic-bezier(.175,.885,.32,1.275)}
+.toast.show{transform:translateX(0)}
+.ti{width:22px;height:22px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;font-size:12px}
+
+.mob-nav{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:998;padding:16px 24px;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.mob-nav a{padding:11px 0;font-size:15px;font-weight:500;color:var(--ink2);cursor:pointer;border-bottom:1px solid var(--border);text-decoration:none;display:block}
+.mob-nav a:last-child{border-bottom:none}
+.mob-nav.open{display:flex}
+
+@media(max-width:900px){
+  nav ul{display:none}
+  .nav-menu-btn{display:block}
+  .nav-wa span.full{display:none}
+  .hero{padding:90px 20px 52px}
+  .hero-stats{gap:22px}
+  .proc{flex-direction:column;gap:26px}
+  .proc::before{display:none}
+  .section{padding:52px 20px}
+  .wa-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .cta-banner{margin:0 18px 52px;padding:44px 24px}
+  .hero h1{letter-spacing:-1.5px}
+}
+@media(max-width:500px){
+  nav{padding:0 18px}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<button class="wa-float" onclick="wa('Hi! I found SlideForge Studio website. Can you help me?')" title="WhatsApp Us">💬</button>
+<!-- TOAST -->
+<div id="toast" class="toast"><div class="ti">✓</div><span id="tmsg">Done!</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-nav" onclick="go('home')">
+    <div class="logo-mark"></div>
+    <div class="logo-text">Slide<span>Forge</span></div>
+  </div>
+  <ul>
+    <li><a onclick="go('home')">Home</a></li>
+    <li><a onclick="go('services')">Services</a></li>
+    <li><a onclick="go('templates')">Templates</a></li>
+    <li><a onclick="go('ppts')">Sample Work</a></li>
+    <li><a onclick="go('pricing')">Pricing</a></li>
+    <li><a onclick="go('bot')">WA Bot</a></li>
+    <li><a onclick="go('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-wa" onclick="wa('Hi Manmeet! I want to order from SlideForge Studio.')">
+    💬 <span class="full">+91 98772 47265</span>
+  </button>
+  <button class="nav-menu-btn" onclick="toggleMob()" aria-label="Menu">☰</button>
+</nav>
+<div id="mobnav" class="mob-nav">
+  <a onclick="go('home');toggleMob()">Home</a>
+  <a onclick="go('services');toggleMob()">Services</a>
+  <a onclick="go('templates');toggleMob()">Templates</a>
+  <a onclick="go('ppts');toggleMob()">Sample Work</a>
+  <a onclick="go('pricing');toggleMob()">Pricing</a>
+  <a onclick="go('bot');toggleMob()">WhatsApp Bot</a>
+  <a onclick="go('contact');toggleMob()">Contact</a>
+  <a onclick="wa('Hi! I want to order from SlideForge.');toggleMob()" style="color:var(--wa);font-weight:700;">💬 WhatsApp Now</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="home" class="page active">
+  <section class="hero">
+    <div class="hc hc1"></div><div class="hc hc2"></div><div class="hc hc3"></div>
+    <div class="hero-badge"><div class="pulse"></div>Premium Design Studio · Jalandhar, Punjab</div>
+    <h1>We Make <em>Slides</em><br>That Actually Win.</h1>
+    <p class="hero-sub">Professional PPTs, 3D assignments, pitch decks & reports — delivered in 24 hours. WhatsApp us right now.</p>
+    <div class="hero-btns">
+      <button class="btn-wa" onclick="wa('Hi! I want to order a presentation from SlideForge Studio. Can you help?')">💬 Order on WhatsApp</button>
+      <button class="btn-outline" onclick="go('ppts')">View Sample Work</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2,400+</strong><span>Projects Done</span></div>
+      <div class="hero-stat"><strong>99%</strong><span>Satisfaction</span></div>
+      <div class="hero-stat"><strong>24hr</strong><span>Turnaround</span></div>
+      <div class="hero-stat"><strong>₹299</strong><span>Starting Price</span></div>
+    </div>
+  </section>
+
+  <div style="background:#fff;padding:22px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;justify-content:center;gap:48px;flex-wrap:wrap;">
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">POWERPOINT</span>
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">3D PRESENTATIONS</span>
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">ASSIGNMENTS</span>
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">PITCH DECKS</span>
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">RESEARCH REPORTS</span>
+    <span style="font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.5px;">BRAND KITS</span>
+  </div>
+
+  <div class="section">
+    <div class="stag">How it works</div>
+    <div class="stitle">Order in 60 seconds.<br>Receive in 24 hours.</div>
+    <div class="proc">
+      <div class="prstep"><div class="prnum">1</div><h4>WhatsApp Us</h4><p>Send topic, slide count & deadline. We reply in 15 min.</p></div>
+      <div class="prstep"><div class="prnum">2</div><h4>Share Brief</h4><p>Style refs, any content you have, format preferences.</p></div>
+      <div class="prstep"><div class="prnum">3</div><h4>We Design</h4><p>Research, visuals, animations — all crafted from scratch.</p></div>
+      <div class="prstep"><div class="prnum">4</div><h4>You Receive</h4><p>PPTX + PDF. Preview first, pay after. Revisions included.</p></div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:30px 40px;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:3px;">Talk to us directly. No bots, no delays.</div>
+        <div style="font-size:13px;color:var(--ink3);">Real person. Real replies. Usually within 15 minutes.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-wa" onclick="wa('Hi Manmeet!')">💬 +91 98772 47265</button>
+        <a href="mailto:manmeetsinghj710@gmail.com"><button class="btn-outline">✉️ Gmail</button></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#F0F8F0;padding:88px 40px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="stag" style="color:#0A6A3A;">Client Love</div>
+      <div class="stitle" style="margin-bottom:40px;">Results that speak</div>
+      <div class="tstgrid">
+        <div class="tstc"><div class="stars">★★★★★</div><p>"WhatsApp'd at 11pm, received my pitch deck by 9am. Got funded. Still can't believe it."</p><div class="auth"><div class="av" style="background:var(--accent);">RK</div><div><strong>Rahul Kapoor</strong><span>Startup Founder, Bengaluru</span></div></div></div>
+        <div class="tstc"><div class="stars">★★★★★</div><p>"My physics 3D assignment was shown as example to the entire class. Teacher was shocked."</p><div class="auth"><div class="av" style="background:var(--accent2);">PA</div><div><strong>Priya Anand</strong><span>Class 12 Student, Pune</span></div></div></div>
+        <div class="tstc"><div class="stars">★★★★★</div><p>"The AI trends deck went viral on LinkedIn. 40k impressions in 3 days. Incredible work."</p><div class="auth"><div class="av" style="background:#1DA462;">SM</div><div><strong>Sanya Mehra</strong><span>Marketing Head, Delhi</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Ready to impress?</h2>
+    <p>WhatsApp us right now. Manmeet confirms your order in under 10 minutes.</p>
+    <div class="cta-btns">
+      <button class="btn-wa" onclick="wa('Hi! I want to place an order. What are your packages?')">💬 Order on WhatsApp Now</button>
+      <button class="btn-primary" onclick="go('pricing')">View Pricing</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="logo-nav"><div class="logo-mark"></div><div class="logo-text" style="color:#fff;">Slide<span>Forge</span></div></div>
+        <p>Premium design studio based in Jalandhar, Punjab. Serving students, founders & professionals across India.</p>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:7px;">
+          <a href="https://wa.me/919877247265" style="color:var(--wa);font-size:13px;font-weight:600;text-decoration:none;">💬 +91 98772 47265</a>
+          <a href="mailto:manmeetsinghj710@gmail.com" style="color:#aaa;font-size:13px;text-decoration:none;">✉️ manmeetsinghj710@gmail.com</a>
+        </div>
+      </div>
+      <div class="fcol"><h5>Services</h5><a onclick="go('services')">PowerPoint Design</a><a onclick="go('services')">3D Presentations</a><a onclick="go('services')">Academic Assignments</a><a onclick="go('services')">Pitch Decks</a><a onclick="go('services')">Research Reports</a></div>
+      <div class="fcol"><h5>Quick Links</h5><a onclick="go('templates')">Templates</a><a onclick="go('ppts')">Sample Work</a><a onclick="go('pricing')">Pricing</a><a onclick="go('bot')">WA Bot Guide</a><a onclick="go('contact')">Contact</a></div>
+      <div class="fcol"><h5>Connect</h5><a onclick="wa('')">WhatsApp</a><a href="mailto:manmeetsinghj710@gmail.com">Gmail</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="fbot">© 2025 SlideForge Studio · Manmeet Singh · Jalandhar, Punjab · manmeetsinghj710@gmail.com · +91 98772 47265</div>
+  </footer>
+</div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<div id="services" class="page">
+  <div style="padding-top:100px;">
+  <div class="section">
+    <div class="stag">What we offer</div>
+    <div class="stitle">Every deliverable.<br>Zero headaches.</div>
+    <p class="ssub">PPTs, 3D assignments, pitch decks, reports — fully designed, researched & delivered fast.</p>
+    <div class="services-grid">
+      <div class="sc" onclick="wa('Hi! I want to order a PowerPoint presentation.')"><div class="si" style="background:rgba(92,59,255,.1);">📊</div><h3>PowerPoint Design</h3><p>Custom slides from scratch. Research, visuals, animations — fully editable PPTX.</p><span class="stag2">From ₹299</span></div>
+      <div class="sc" onclick="wa('Hi! I need a 3D assignment.')"><div class="si" style="background:rgba(255,92,59,.1);">🎲</div><h3>3D Presentations</h3><p>Cinematic 3D visuals, exploded diagrams — science & engineering speciality.</p><span class="stag2" style="background:rgba(255,92,59,.1);color:var(--accent2);">From ₹699</span></div>
+      <div class="sc" onclick="wa('Hi! I need an academic assignment designed.')"><div class="si" style="background:rgba(59,255,200,.1);">📝</div><h3>Academic Assignments</h3><p>Formatted lab reports, case studies, project files — beautifully typeset.</p><span class="stag2" style="background:rgba(29,164,98,.1);color:#0D9A6A;">From ₹199</span></div>
+      <div class="sc" onclick="wa('Hi! I need an investor pitch deck.')"><div class="si" style="background:rgba(255,184,0,.1);">🚀</div><h3>Pitch Decks</h3><p>Investor-ready decks with compelling narrative and financial slide templates.</p><span class="stag2" style="background:rgba(255,184,0,.12);color:#AA7A00;">From ₹1,499</span></div>
+      <div class="sc" onclick="wa('Hi! I need a research report designed.')"><div class="si" style="background:rgba(92,59,255,.1);">📄</div><h3>Research Reports</h3><p>Professionally typeset reports with charts, tables, citations & summaries.</p><span class="stag2">From ₹499</span></div>
+      <div class="sc" onclick="wa('Hi! I need a brand kit — logo, colors, PPT template.')"><div class="si" style="background:rgba(255,92,59,.1);">🎨</div><h3>Brand Kits</h3><p>Logo, palette, typography guide, PPT master — consistent everywhere.</p><span class="stag2" style="background:rgba(255,92,59,.1);color:var(--accent2);">From ₹2,499</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="cta-banner"><h2>Not sure which service?</h2><p>WhatsApp Manmeet — he'll guide you to the right package in 5 minutes.</p><div class="cta-btns"><button class="btn-wa" onclick="wa('Hi Manmeet! I am not sure which service I need. Can you help?')">💬 WhatsApp Now</button></div></div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio · manmeetsinghj710@gmail.com</div></footer>
+</div>
+
+<!-- ═══════════ TEMPLATES ═══════════ -->
+<div id="templates" class="page">
+  <div style="padding-top:100px;">
+  <div class="section">
+    <div class="stag">Ready-to-use</div>
+    <div class="stitle">Templates that<br>actually work.</div>
+    <p class="ssub">Download, edit, present. Every template is built on real slide hierarchy.</p>
+    <div class="tgrid">
+      <div class="tcard" onclick="wa('Hi! I want to buy the Dark Executive Deck template — ₹149.')"><div class="tprev" style="background:linear-gradient(135deg,#0A0A0F,#5C3BFF);"><span style="color:#fff;font-size:15px;font-weight:800;font-family:'Syne',sans-serif;">DARK PRO</span></div><div class="tinfo"><h4>Dark Executive Deck<span class="tpr">₹149</span></h4><span>20 slides · PPTX</span></div></div>
+      <div class="tcard" onclick="wa('Hi! I want the Startup Pitch Deck template — ₹199.')"><div class="tprev" style="background:linear-gradient(135deg,#FFF5E0,#FFB800);"><span style="color:#4A2C00;font-size:15px;font-weight:800;font-family:'Syne',sans-serif;">PITCH ✦</span></div><div class="tinfo"><h4>Startup Pitch Deck<span class="tpr">₹199</span></h4><span>18 slides · Google Slides</span></div></div>
+      <div class="tcard" onclick="wa('Hi! I want the Science 3D template — ₹129.')"><div class="tprev" style="background:linear-gradient(135deg,#E8FFF5,#3BFFC8);"><span style="color:#0A3D2A;font-size:14px;font-weight:800;font-family:'Syne',sans-serif;">SCIENCE 3D</span></div><div class="tinfo"><h4>Science Assignment Pro<span class="tpr">₹129</span></h4><span>15 slides · PPTX</span></div></div>
+      <div class="tcard" onclick="wa('Hi! I want the free Clean Academic Report template.')"><div class="tprev" style="background:linear-gradient(135deg,#EEF0FF,#5C3BFF);"><span style="color:#fff;font-size:13px;font-weight:800;font-family:'Syne',sans-serif;">MINIMALIST</span></div><div class="tinfo"><h4>Clean Academic Report<span class="tpr" style="color:#1DA462;">FREE</span></h4><span>12 slides · PPTX</span></div></div>
+      <div class="tcard" onclick="wa('Hi! I want the Social Media Strategy template — ₹179.')"><div class="tprev" style="background:linear-gradient(135deg,#FFF0EE,#FF5C3B);"><span style="color:#fff;font-size:13px;font-weight:800;font-family:'Syne',sans-serif;">MARKETING 🔥</span></div><div class="tinfo"><h4>Social Media Strategy<span class="tpr">₹179</span></h4><span>22 slides · PPTX</span></div></div>
+      <div class="tcard" onclick="wa('Hi! I want the AI & Tech Presentation template — ₹229.')"><div class="tprev" style="background:linear-gradient(135deg,#F0EDFF,#7C5CFF);"><span style="color:#fff;font-size:13px;font-weight:800;font-family:'Syne',sans-serif;">AI DECK</span></div><div class="tinfo"><h4>AI & Tech Presentation<span class="tpr">₹229</span></h4><span>25 slides · PPTX + GSlides</span></div></div>
+    </div>
+  </div>
+  </div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio</div></footer>
+</div>
+
+<!-- ═══════════ SAMPLE PPTs ═══════════ -->
+<div id="ppts" class="page">
+  <div style="padding-top:100px;max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-bottom:80px;">
+    <div class="stag">Sample Decks</div>
+    <div class="stitle" style="margin-bottom:8px;">Work that speaks.</div>
+    <p style="color:var(--ink2);font-size:14px;margin-bottom:36px;line-height:1.7;">Tap any card to WhatsApp and order something similar.</p>
+    <div class="pgrid">
+      <div class="ppc" onclick="wa('Hi! I want a presentation on AI in 2025 similar to your sample.')"><div class="ppsl" style="background:linear-gradient(135deg,#0A0A0F,#2D1B69);"><div style="color:#3BFFC8;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">TRENDING · AI</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:19px;font-weight:800;line-height:1.2;">The Future of<br><span style="color:#7C5CFF;">Artificial Intelligence</span><br>in 2025</div></div><div class="pplb"><h4>AI in 2025 & Beyond</h4><p>20 slides · 3D Visuals · Tech</p></div></div>
+      <div class="ppc" onclick="wa('Hi! I want a Climate Crisis presentation similar to your sample.')"><div class="ppsl" style="background:linear-gradient(135deg,#0D3B2E,#1DA462);"><div style="color:#3BFFC8;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">HIGH IMPACT</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:19px;font-weight:800;line-height:1.2;">Climate Crisis:<br><span style="color:#A8FFD8;">Data, Causes<br>& Solutions</span></div></div><div class="pplb"><h4>Climate Crisis Deck</h4><p>18 slides · Charts + Maps</p></div></div>
+      <div class="ppc" onclick="wa('Hi! I need a startup pitch deck.')"><div class="ppsl" style="background:linear-gradient(135deg,#FF5C3B,#FFB800);"><div style="color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">PITCH DECK</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:19px;font-weight:800;line-height:1.2;">Startup Pitch<br>Framework</div></div><div class="pplb"><h4>Startup Pitch Deck</h4><p>15 slides · Investor Ready</p></div></div>
+      <div class="ppc" onclick="wa('Hi! I want a 3D Physics assignment similar to your sample.')"><div class="ppsl" style="background:linear-gradient(135deg,#001F3F,#0074D9);"><div style="color:#7FDBFF;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">3D ASSIGNMENT</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:19px;font-weight:800;line-height:1.2;">Physics:<br>Laws of Motion<br><span style="color:#7FDBFF;">3D Explainer</span></div></div><div class="pplb"><h4>Physics: Laws of Motion</h4><p>14 slides · 3D Renders · Science</p></div></div>
+      <div class="ppc" onclick="wa('Hi! I want a Social Media Brain presentation.')"><div class="ppsl" style="background:linear-gradient(135deg,#1A0533,#8B2FC9);"><div style="color:#FFB8F5;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">VIRAL TOPIC</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;line-height:1.25;">How Reels<br>Rewired Our<br><span style="color:#FFB8F5;">Brains</span></div></div><div class="pplb"><h4>Social Media & The Brain</h4><p>16 slides · Psychology Data</p></div></div>
+      <div class="ppc" onclick="wa('Hi! I want an India Economy presentation.')"><div class="ppsl" style="background:linear-gradient(135deg,#FF9933,#138808);"><div style="color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px;">ECONOMY</div><div style="color:#fff;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;line-height:1.25;">India's Rise:<br>₹5 Trillion<br><span style="color:#FFFDE7;">GDP Story</span></div></div><div class="pplb"><h4>India's Economic Rise</h4><p>22 slides · Data Charts</p></div></div>
+    </div>
+  </div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio · Tap any card to order something similar</div></footer>
+</div>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<div id="pricing" class="page">
+  <div style="padding-top:100px;">
+  <div class="section" style="text-align:center;">
+    <div class="stag">Pricing</div>
+    <div class="stitle">Transparent. Fair. No surprises.</div>
+    <p class="ssub" style="margin:0 auto 48px;">Preview before you pay. UPI / Google Pay / PhonePe accepted.</p>
+    <div class="pricing-grid">
+      <div class="pcard"><div class="pname">Starter</div><div class="psub">Students & one-time orders</div><div class="pnum">₹299</div><div class="pper">per project</div><ul class="plist"><li>Up to 10 slides</li><li>1 revision</li><li>PPTX + PDF</li><li>24-hour delivery</li><li>Basic animations</li></ul><button class="pbtn pbtn-d" onclick="wa('Hi! I want the Starter package — 10 slides for ₹299.')">Order Now</button></div>
+      <div class="pcard feat"><div class="pbadge">⚡ Most Popular</div><div class="pname">Pro</div><div class="psub">Professionals & creators</div><div class="pnum">₹699</div><div class="pper">per project</div><ul class="plist"><li>Up to 25 slides</li><li>3 revision rounds</li><li>PPTX + PDF + GSlides</li><li>12-hour priority</li><li>3D visuals & animations</li><li>Research included</li><li>Brand color matching</li></ul><button class="pbtn pbtn-w" onclick="wa('Hi! I want the Pro package — 25 slides for ₹699.')">Get Pro →</button></div>
+      <div class="pcard"><div class="pname">Business</div><div class="psub">Teams & companies</div><div class="pnum">₹1,999</div><div class="pper">per month</div><ul class="plist"><li>5 projects/month</li><li>Unlimited revisions</li><li>Pitch decks + reports</li><li>6-hour rush delivery</li><li>3D design included</li><li>Brand kit included</li><li>Dedicated WA line</li></ul><button class="pbtn pbtn-d" onclick="wa('Hi! I am interested in the Business plan at ₹1,999/month.')">Contact Us</button></div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:18px;padding:32px;margin-top:44px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;text-align:left;">
+      <div><h3 style="font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:5px;">Need a custom quote?</h3><p style="color:var(--ink3);font-size:13px;">3D assignment, thesis, bulk order — just ask.</p></div>
+      <button class="btn-wa" onclick="wa('Hi Manmeet! I need a custom quote for my project.')">💬 WhatsApp for Custom Quote</button>
+    </div>
+  </div>
+  </div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio · Payment: UPI / GPay / PhonePe</div></footer>
+</div>
+
+<!-- ═══════════ WHATSAPP BOT ═══════════ -->
+<div id="bot" class="page">
+<div style="padding-top:100px;">
+<section class="wa-section">
+  <div class="wa-inner">
+    <div>
+      <div class="wa-phone">
+        <div class="wa-phone-top"><div class="wa-av">🎨</div><div class="wa-phone-info"><strong>SlideForge Studio</strong><span>● Online — replies instantly</span></div></div>
+        <div class="wa-body" id="wachat">
+          <div class="wm in">Hi! 👋 Welcome to SlideForge Studio!<br><br>Reply with: PPT · 3D · ASSIGNMENT · PRICE · SAMPLES · CALL<div class="t">Just now</div></div>
+        </div>
+        <div class="wa-ibar"><div class="wa-ifake">Type a message...</div><span style="color:#555;font-size:16px;">➤</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="stag" style="color:var(--accent3);">WhatsApp Automation</div>
+      <div class="stitle" style="color:#fff;letter-spacing:-1.5px;">Your 24/7<br>sales assistant.</div>
+      <p class="ssub" style="color:rgba(255,255,255,.6);">Anyone who messages +91 98772 47265 gets instant smart replies. Copy-paste these scripts into WhatsApp Business app.</p>
+      <div class="wa-feat"><div class="wa-fi">⚡</div><div><h4>Instant keyword replies</h4><p>Client types "PPT" or "PRICE" → they get full info within seconds.</p></div></div>
+      <div class="wa-feat"><div class="wa-fi">🌙</div><div><h4>Night away message</h4><p>Midnight inquiry? Auto-reply keeps them hooked till morning.</p></div></div>
+      <div class="wa-feat"><div class="wa-fi">🎯</div><div><h4>Order capture flow</h4><p>Guides client from "Hi" to full order — all on WhatsApp.</p></div></div>
+      <div class="kw-pills"><span class="kw">PPT</span><span class="kw">3D</span><span class="kw">ASSIGNMENT</span><span class="kw">PRICE</span><span class="kw">SAMPLES</span><span class="kw">URGENT</span><span class="kw">ORDER</span><span class="kw">Hi</span></div>
+      <div style="margin-top:24px;"><button class="btn-wa" onclick="wa('Hi SlideForge!')">Test it Live →</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="section">
+  <div class="stag">Copy-Paste Scripts</div>
+  <div class="stitle" style="margin-bottom:8px;">Set up in 5 minutes.</div>
+  <p class="ssub">WhatsApp Business → Tools → Quick Replies / Greeting / Away Message. Paste each one below.</p>
+
+  <div class="tab-bar">
+    <button class="tbtn act" onclick="showTab('g')">👋 Greeting</button>
+    <button class="tbtn" onclick="showTab('p')">📊 PPT</button>
+    <button class="tbtn" onclick="showTab('d')">🎲 3D</button>
+    <button class="tbtn" onclick="showTab('pr')">💰 Price</button>
+    <button class="tbtn" onclick="showTab('u')">🔥 Urgent</button>
+    <button class="tbtn" onclick="showTab('a')">🌙 Away</button>
+  </div>
+
+  <div id="tab-g" class="bot-card">
+    <div class="bot-head"><span style="font-size:16px;">👋</span><div><strong style="color:var(--ink);">Greeting Message</strong><br><span style="font-size:11px;color:var(--ink3);">Sent automatically to every new contact</span></div><span class="bot-kw" style="margin-left:auto;">Trigger: Any new chat</span></div>
+    <div class="bot-body"><div class="bot-msg">Hi! 👋 Welcome to SlideForge Studio!
+
+I'm Manmeet — I make professional presentations, 3D assignments, pitch decks & more.
+
+🔥 Reply with a keyword:
+
+📊 PPT → PowerPoint / Google Slides
+🎲 3D → 3D visual assignment
+📝 ASSIGNMENT → College/school work
+🚀 PITCH → Startup pitch deck
+💰 PRICE → Our pricing
+📎 SAMPLES → View sample work
+📞 CALL → Talk directly
+
+⏰ Delivery: 12–24 hours
+💳 Starting from: ₹299
+
+I reply fast — usually within 15 min! 🙌</div>
+    <button class="copy-btn" onclick="copyText('msg-g')">📋 Copy Message</button>
+    <textarea id="msg-g" style="display:none;">Hi! 👋 Welcome to SlideForge Studio!
+
+I'm Manmeet — I make professional presentations, 3D assignments, pitch decks & more.
+
+🔥 Reply with a keyword:
+
+📊 PPT → PowerPoint / Google Slides
+🎲 3D → 3D visual assignment
+📝 ASSIGNMENT → College/school work
+🚀 PITCH → Startup pitch deck
+💰 PRICE → Our pricing
+📎 SAMPLES → View sample work
+📞 CALL → Talk directly
+
+⏰ Delivery: 12–24 hours
+💳 Starting from: ₹299
+
+I reply fast — usually within 15 min! 🙌</textarea></div></div>
+
+  <div id="tab-p" class="bot-card" style="display:none;">
+    <div class="bot-head"><span style="font-size:16px;">📊</span><div><strong style="color:var(--ink);">PPT Order Flow</strong></div><span class="bot-kw" style="margin-left:auto;">Keyword: PPT / SLIDES</span></div>
+    <div class="bot-body"><div class="bot-msg">🎨 SlideForge PPT Design Service
+
+✅ Custom-designed slides (not templates)
+✅ Research + content writing included
+✅ Professional animations & transitions
+✅ Fully editable .PPTX file
+✅ PDF version included
+✅ 1–3 revision rounds
+
+📦 Packages:
+• Basic (10 slides) → ₹299
+• Pro (25 slides + 3D) → ₹699
+• Premium (40 slides + branding) → ₹1,299
+
+⏰ Delivery: 12–24 hours
+
+To order, tell me:
+1️⃣ Topic of your presentation
+2️⃣ Number of slides needed
+3️⃣ Your deadline
+4️⃣ Design preference (dark/light/colorful)
+
+I'll send a preview before you pay! 😊</div>
+    <button class="copy-btn" onclick="copyText('msg-p')">📋 Copy Message</button>
+    <textarea id="msg-p" style="display:none;">🎨 SlideForge PPT Design Service
+
+✅ Custom-designed slides (not templates)
+✅ Research + content writing included
+✅ Professional animations & transitions
+✅ Fully editable .PPTX file
+✅ PDF version included
+✅ 1–3 revision rounds
+
+📦 Packages:
+• Basic (10 slides) → ₹299
+• Pro (25 slides + 3D) → ₹699
+• Premium (40 slides + branding) → ₹1,299
+
+⏰ Delivery: 12–24 hours
+
+To order, tell me:
+1️⃣ Topic
+2️⃣ Number of slides
+3️⃣ Deadline
+4️⃣ Design preference
+
+I'll send a preview before you pay! 😊</textarea></div></div>
+
+  <div id="tab-d" class="bot-card" style="display:none;">
+    <div class="bot-head"><span style="font-size:16px;">🎲</span><div><strong style="color:var(--ink);">3D Assignment Flow</strong></div><span class="bot-kw" style="margin-left:auto;">Keyword: 3D / THREE D</span></div>
+    <div class="bot-body"><div class="bot-msg">🎲 SlideForge 3D Presentation Service
+
+Make your assignment impossible to ignore! 🔥
+
+✅ 3D-rendered visuals & diagrams
+✅ Cinematic slide transitions
+✅ Exploded view diagrams
+✅ Motion graphics & animated elements
+✅ Fully editable PPTX
+
+🎓 Popular 3D topics:
+• Physics – Laws of Motion, Electromagnetism
+• Chemistry – Molecular structures
+• Biology – Cell diagrams, Body systems
+• Engineering – Circuit diagrams, Machine parts
+
+📦 3D Packages:
+• Basic (10 slides) → ₹699
+• Pro (20 slides) → ₹1,199
+• Full (40 slides) → ₹1,999
+
+⏰ Delivery: 24–48 hours
+
+Share your topic and I'll show you exactly how it'll look! 🚀</div>
+    <button class="copy-btn" onclick="copyText('msg-d')">📋 Copy Message</button>
+    <textarea id="msg-d" style="display:none;">🎲 SlideForge 3D Presentation Service
+
+Make your assignment impossible to ignore! 🔥
+
+✅ 3D-rendered visuals & diagrams
+✅ Cinematic slide transitions
+✅ Exploded view diagrams
+✅ Motion graphics & animated elements
+✅ Fully editable PPTX
+
+🎓 Popular 3D topics:
+• Physics – Laws of Motion
+• Chemistry – Molecular structures
+• Biology – Cell diagrams
+• Engineering – Circuit diagrams
+
+📦 3D Packages:
+• Basic (10 slides) → ₹699
+• Pro (20 slides) → ₹1,199
+• Full (40 slides) → ₹1,999
+
+⏰ Delivery: 24–48 hours
+
+Share your topic and I'll show you how it'll look! 🚀</textarea></div></div>
+
+  <div id="tab-pr" class="bot-card" style="display:none;">
+    <div class="bot-head"><span style="font-size:16px;">💰</span><div><strong style="color:var(--ink);">Pricing Info</strong></div><span class="bot-kw" style="margin-left:auto;">Keyword: PRICE / HOW MUCH</span></div>
+    <div class="bot-body"><div class="bot-msg">💰 SlideForge Studio – Price List
+
+🎨 PRESENTATIONS
+• Starter (10 slides) → ₹299
+• Pro (25 slides) → ₹699
+• Premium (40 slides) → ₹1,299
+
+🎲 3D ASSIGNMENTS
+• Basic (10 slides) → ₹699
+• Pro (20 slides) → ₹1,199
+• Full (40 slides) → ₹1,999
+
+📝 ACADEMIC ASSIGNMENTS
+• Simple report → ₹199
+• Detailed report → ₹499
+• Full thesis → ₹999
+
+🚀 PITCH DECKS → ₹1,499
+📄 RESEARCH REPORTS → from ₹499
+🎨 BRAND KIT → ₹2,499
+
+---
+💳 UPI / Google Pay / PhonePe
+🔄 1–3 revisions included
+👁 Preview before full payment
+
+Tell me your project for a custom quote! 👇</div>
+    <button class="copy-btn" onclick="copyText('msg-pr')">📋 Copy Message</button>
+    <textarea id="msg-pr" style="display:none;">💰 SlideForge Studio – Price List
+
+🎨 PRESENTATIONS
+• Starter (10 slides) → ₹299
+• Pro (25 slides) → ₹699
+• Premium (40 slides) → ₹1,299
+
+🎲 3D ASSIGNMENTS
+• Basic (10 slides) → ₹699
+• Pro (20 slides) → ₹1,199
+• Full (40 slides) → ₹1,999
+
+📝 ACADEMIC ASSIGNMENTS
+• Simple report → ₹199
+• Detailed report → ₹499
+• Full thesis → ₹999
+
+🚀 PITCH DECKS → ₹1,499
+📄 RESEARCH REPORTS → from ₹499
+🎨 BRAND KIT → ₹2,499
+
+💳 UPI / Google Pay / PhonePe
+🔄 Revisions included. Preview before payment.
+
+Tell me your project for a custom quote! 👇</textarea></div></div>
+
+  <div id="tab-u" class="bot-card" style="display:none;">
+    <div class="bot-head"><span style="font-size:16px;">🔥</span><div><strong style="color:var(--ink);">Urgent Rush Order</strong></div><span class="bot-kw" style="margin-left:auto;">Keyword: URGENT / TODAY</span></div>
+    <div class="bot-body"><div class="bot-msg">🔥 Rush Order? We Got You!
+
+Yes, we do SAME-DAY delivery! ⚡
+
+Rush Turnaround Options:
+• 6 hours → +50% rush fee
+• 3 hours → +100% rush fee
+• 1 hour → Small projects only
+
+To start RIGHT NOW, tell me:
+1️⃣ Topic + slide count
+2️⃣ Absolute deadline (time + date)
+3️⃣ Any notes or content
+
+I'll start the moment you confirm! 💪
+
+Rush orders: 50% advance required.
+
+Send your details NOW! 👇</div>
+    <button class="copy-btn wa" onclick="copyText('msg-u')">📋 Copy Message</button>
+    <textarea id="msg-u" style="display:none;">🔥 Rush Order? We Got You!
+
+Yes, we do SAME-DAY delivery! ⚡
+
+Rush Turnaround:
+• 6 hours → +50% rush fee
+• 3 hours → +100% rush fee
+• 1 hour → Small projects only
+
+To start NOW, tell me:
+1️⃣ Topic + slides
+2️⃣ Deadline
+3️⃣ Any content/notes
+
+50% advance required for rush orders.
+
+Send details NOW! 👇</textarea></div></div>
+
+  <div id="tab-a" class="bot-card" style="display:none;">
+    <div class="bot-head"><span style="font-size:16px;">🌙</span><div><strong style="color:var(--ink);">Away / Night Message</strong><br><span style="font-size:11px;color:var(--ink3);">Set in WA Business → Away Message → 11pm–8am</span></div></div>
+    <div class="bot-body"><div class="bot-msg">Hey! 👋 Thanks for reaching out to SlideForge Studio!
+
+I'm offline right now but I got your message! 🌙
+
+I'll reply by 8:00 AM tomorrow.
+
+Quick info:
+💰 Starting at ₹299
+⏰ Delivery in 12–24 hours
+📦 PPT · 3D · Assignments · Pitch Decks
+
+For fastest response, share:
+• Topic
+• Number of slides
+• Deadline
+
+I'll send you a quote first thing! 🚀
+
+– Manmeet Singh, SlideForge Studio</div>
+    <button class="copy-btn dk" onclick="copyText('msg-a')">📋 Copy Message</button>
+    <textarea id="msg-a" style="display:none;">Hey! 👋 Thanks for reaching out to SlideForge Studio!
+
+I'm offline right now but I got your message! 🌙
+
+I'll reply by 8:00 AM tomorrow.
+
+Quick info:
+💰 Starting at ₹299
+⏰ Delivery in 12–24 hours
+📦 PPT · 3D · Assignments · Pitch Decks
+
+For fastest response, share:
+• Topic
+• Slides needed
+• Deadline
+
+I'll send a quote first thing! 🚀
+
+– Manmeet Singh, SlideForge Studio</textarea></div></div>
+
+  <div style="background:var(--ink);border-radius:18px;padding:36px;margin-top:40px;color:#fff;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:10px;">5-Minute Setup Guide</div>
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px;">How to activate on WhatsApp Business</div>
+    <div style="font-size:13px;opacity:.5;margin-bottom:24px;">Free app · Download from Play Store / App Store</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
+      <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:18px;"><div style="font-weight:700;color:var(--accent3);font-size:12px;margin-bottom:5px;">Step 1</div><div style="font-size:12px;opacity:.75;line-height:1.6;">Download <strong>WhatsApp Business</strong>. Switch your number to it.</div></div>
+      <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:18px;"><div style="font-weight:700;color:var(--accent3);font-size:12px;margin-bottom:5px;">Step 2</div><div style="font-size:12px;opacity:.75;line-height:1.6;">Settings → Business Tools → <strong>Greeting Message</strong> → paste greeting.</div></div>
+      <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:18px;"><div style="font-weight:700;color:var(--accent3);font-size:12px;margin-bottom:5px;">Step 3</div><div style="font-size:12px;opacity:.75;line-height:1.6;">Business Tools → <strong>Quick Replies</strong> → add each keyword + message.</div></div>
+      <div style="background:rgba(255,255,255,.06);border-radius:12px;padding:18px;"><div style="font-weight:700;color:var(--accent3);font-size:12px;margin-bottom:5px;">Step 4</div><div style="font-size:12px;opacity:.75;line-height:1.6;">Business Tools → <strong>Away Message</strong> → set schedule 11pm–8am.</div></div>
+    </div>
+    <div style="margin-top:20px;padding:14px;background:rgba(37,211,102,.1);border-radius:10px;border:1px solid rgba(37,211,102,.2);font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;">
+      💡 <strong style="color:var(--wa);">Want full 24/7 automation?</strong> Use <strong>AiSensy</strong> or <strong>Interakt</strong> (WhatsApp Business API) — ~₹999/month. Replies to any sentence automatically, any time.
+    </div>
+  </div>
+</div>
+</div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio · +91 98772 47265</div></footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="contact" class="page">
+<div style="padding-top:100px;">
+<div class="section">
+  <div class="stag">Get in touch</div>
+  <div class="stitle" style="margin-bottom:8px;">Let's make something<br>incredible together.</div>
+  <p class="ssub">WhatsApp is fastest. Email works too. Either way, Manmeet replies personally.</p>
+  <div class="contact-grid">
+    <div class="cform">
+      <h3>📋 Place an Order</h3>
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="e.g. Priya Sharma" id="cn"/></div>
+      <div class="frow">
+        <div class="fg"><label>WhatsApp Number</label><input type="tel" placeholder="+91 98765..." id="cp"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com" id="ce"/></div>
+      </div>
+      <div class="fg"><label>Service Needed</label>
+        <select id="cs"><option value="">Choose a service...</option><option>PowerPoint Presentation</option><option>3D Assignment</option><option>Academic Assignment / Report</option><option>Startup Pitch Deck</option><option>Research Report</option><option>Brand Kit + PPT Template</option><option>Custom / Other</option></select>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>No. of Slides</label><input type="number" placeholder="e.g. 15" id="csl"/></div>
+        <div class="fg"><label>Deadline</label><input type="date" id="cd"/></div>
+      </div>
+      <div class="fg"><label>Topic / Details</label><textarea placeholder="e.g. Climate change presentation for Class 12, dark theme, 15 slides, due tomorrow..." id="cdt"></textarea></div>
+      <button class="sbtn" onclick="submitForm()">Send Order Request via WhatsApp →</button>
+    </div>
+    <div class="cinfo">
+      <h3>Reach us directly</h3>
+      <p>No contact forms required — just message and get a response in minutes.</p>
+      <a class="ccard" href="https://wa.me/919877247265?text=Hi%20Manmeet!%20I%20want%20to%20order." target="_blank"><div class="cc-icon" style="background:#E8FFF0;">💬</div><div><strong>WhatsApp (Fastest)</strong><span>+91 98772 47265 · Replies in ~15 min</span></div></a>
+      <a class="ccard" href="mailto:manmeetsinghj710@gmail.com?subject=SlideForge%20Order%20Inquiry"><div class="cc-icon" style="background:#FFF0EE;">✉️</div><div><strong>Gmail</strong><span>manmeetsinghj710@gmail.com</span></div></a>
+      <a class="ccard" onclick="wa('Hi Manmeet! I need an urgent presentation ASAP!')"><div class="cc-icon" style="background:#FFF5E0;">🔥</div><div><strong>Urgent Order?</strong><span>Same-day delivery available. WhatsApp now.</span></div></a>
+      <a class="ccard" onclick="wa('Hi! Can I see your sample work before ordering?')"><div class="cc-icon" style="background:#F0EDFF;">📎</div><div><strong>See Samples First</strong><span>Ask us to send sample files on WhatsApp</span></div></a>
+      <div style="margin-top:24px;padding:18px;background:#F7F6F2;border-radius:13px;">
+        <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:7px;letter-spacing:.5px;text-transform:uppercase;">Business Hours</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.8;">Mon – Sat: <strong>9AM – 11PM</strong><br>Sunday: <strong>10AM – 9PM</strong><br><span style="color:var(--wa);font-weight:600;">Rush orders: 24/7 on WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+  <footer><div class="fbot" style="padding:24px 0;">© 2025 SlideForge Studio · manmeetsinghj710@gmail.com · +91 98772 47265</div></footer>
+</div>
+
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const e=document.getElementById(id);if(e){e.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}}
+function wa(msg){const t=encodeURIComponent(msg||'Hi! I found SlideForge Studio website.');window.open('https://wa.me/919877247265?text='+t,'_blank');}
+function toggleMob(){const m=document.getElementById('mobnav');m.classList.toggle('open');}
+function showTab(id){const all=['g','p','d','pr','u','a'];all.forEach(t=>{const e=document.getElementById('tab-'+t);if(e)e.style.display=(t===id)?'block':'none';});document.querySelectorAll('.tbtn').forEach((b,i)=>b.classList.toggle('act',all[i]===id));}
+function copyText(id){const e=document.getElementById(id);if(!e)return;navigator.clipboard.writeText(e.value).then(()=>toast('Copied! Paste into WhatsApp Business ✓'));}
+function toast(msg){const t=document.getElementById('toast'),m=document.getElementById('tmsg');m.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+function submitForm(){
+  const n=document.getElementById('cn').value.trim();
+  const p=document.getElementById('cp').value.trim();
+  const s=document.getElementById('cs').value;
+  const sl=document.getElementById('csl').value;
+  const dt=document.getElementById('cdt').value.trim();
+  if(!n||!s||!dt){toast('Please fill name, service & details ✗');return;}
+  const msg='Hi Manmeet! I\'m '+n+(p?' ('+p+')':'')+'. Service: '+s+(sl?', '+sl+' slides':'')+'. Details: '+dt+'. Please send a quote!';
+  wa(msg);toast('Opening WhatsApp with your order! ✓');
+}
+// WA phone animation
+setTimeout(()=>{
+  const msgs=[
+    {c:'in',t:'Hi! I need a 3D physics assignment, 15 slides, due tomorrow. How much?',d:1400},
+    {c:'out',t:'🎲 Hey! Newton\'s Laws in 3D = ₹999 (Pro)\n⏰ Ready by tomorrow morning\nWant a style preview first?',d:3000},
+    {c:'in',t:'Yes! And can I pay via UPI?',d:4600},
+    {c:'out',t:'✅ GPay/PhonePe/UPI all work!\nI\'ll send preview in 2 hrs.\n50% advance = ₹499 to start 🚀',d:6000},
+  ];
+  const body=document.getElementById('wachat');
+  let i=0;
+  function next(){if(!body||i>=msgs.length)return;const m=msgs[i++];setTimeout(()=>{const d=document.createElement('div');d.className='wm '+m.c;d.innerHTML=m.t.replace(/\n/g,'<br>')+'<div class="t">just now</div>';body.appendChild(d);body.scrollTop=9999;next();},m.d);}
+  next();
+},800);
+</script>
+</body>
+</html>
