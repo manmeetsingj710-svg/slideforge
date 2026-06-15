@@ -228,10 +228,109 @@ footer{background:var(--ink);color:#fff;padding:52px 40px 34px}
   nav{padding:0 18px}
   .fgrid{grid-template-columns:1fr}
 }
+/* ===== PREMIUM EFFECTS ===== */
+
+#cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(92,59,255,.20),transparent 70%);
+pointer-events:none;
+z-index:0;
+transform:translate(-50%,-50%);
+}
+
+#pixelCat{
+position:fixed;
+width:48px;
+height:48px;
+font-size:40px;
+pointer-events:none;
+z-index:99999;
+transition:transform .1s linear;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:all .8s ease;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes floaty{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+.hero-stat,
+.sc,
+.tcard,
+.ppc,
+.pcard{
+animation:floaty 5s ease-in-out infinite;
+}
+
+.hero h1{
+animation:heroEnter 1s ease;
+}
+
+@keyframes heroEnter{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.particles::before,
+.particles::after{
+content:'';
+position:absolute;
+width:600px;
+height:600px;
+border-radius:50%;
+filter:blur(120px);
+animation:blobMove 18s infinite alternate;
+}
+
+.particles::before{
+background:#5C3BFF22;
+top:-100px;
+left:-100px;
+}
+
+.particles::after{
+background:#3BFFC822;
+bottom:-100px;
+right:-100px;
+}
+
+@keyframes blobMove{
+from{transform:translate(0,0);}
+to{transform:translate(250px,150px);}
+}
 </style>
 </head>
 <body>
-
+  <div class="particles"></div>
+<div id="cursor-glow"></div>
+<div id="pixelCat">🐱</div>
 <!-- FLOATING WA -->
 <button class="wa-float" onclick="wa('Hi! I found SlideForge Studio website. Can you help me?')" title="WhatsApp Us">💬</button>
 <!-- TOAST -->
@@ -852,6 +951,108 @@ setTimeout(()=>{
   function next(){if(!body||i>=msgs.length)return;const m=msgs[i++];setTimeout(()=>{const d=document.createElement('div');d.className='wm '+m.c;d.innerHTML=m.t.replace(/\n/g,'<br>')+'<div class="t">just now</div>';body.appendChild(d);body.scrollTop=9999;next();},m.d);}
   next();
 },800);
+</script>
+<script>
+
+/* Cursor Glow */
+const glow=document.getElementById('cursor-glow');
+
+document.addEventListener('mousemove',e=>{
+glow.style.left=e.clientX+'px';
+glow.style.top=e.clientY+'px';
+});
+
+/* Pixel Cat */
+const cat=document.getElementById('pixelCat');
+
+let mouseX=0;
+let mouseY=0;
+let catX=0;
+let catY=0;
+
+document.addEventListener('mousemove',e=>{
+mouseX=e.clientX;
+mouseY=e.clientY;
+});
+
+function animateCat(){
+catX+=(mouseX-catX)*0.08;
+catY+=(mouseY-catY)*0.08;
+
+cat.style.left=catX+'px';
+cat.style.top=catY+'px';
+
+requestAnimationFrame(animateCat);
+}
+animateCat();
+
+/* Scroll Reveal */
+const revealElements=document.querySelectorAll(
+'.sc,.pcard,.tcard,.ppc,.tstc,.prstep'
+);
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+revealElements.forEach(el=>{
+el.classList.add('reveal');
+observer.observe(el);
+});
+
+/* Magnetic Buttons */
+document.querySelectorAll('button').forEach(btn=>{
+
+btn.addEventListener('mousemove',e=>{
+
+const rect=btn.getBoundingClientRect();
+
+const x=e.clientX-rect.left-rect.width/2;
+const y=e.clientY-rect.top-rect.height/2;
+
+btn.style.transform=
+`translate(${x*0.15}px,${y*0.15}px)`;
+
+});
+
+btn.addEventListener('mouseleave',()=>{
+btn.style.transform='translate(0,0)';
+});
+
+});
+
+</script>
+<audio id="hoverSound">
+  <source src="hover.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const hoverSound = document.getElementById("hoverSound");
+
+document.querySelectorAll("button,a").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+  });
+});
+</script>
+<audio id="clickSound">
+  <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const clickSound=document.getElementById("clickSound");
+
+document.querySelectorAll("button,a").forEach(el=>{
+  el.addEventListener("click",()=>{
+    clickSound.currentTime=0;
+    clickSound.play();
+  });
+});
 </script>
 </body>
 </html>
